@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polygon-etl"
+version = "0.1.0"
+description = "ETL (Extract, Transform, Load) utility for Polygon api"
+readme = "README.md"
+requires-python = ">=3.7"
+license = "MIT"
+authors = [{ name = "Daniel Araya" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+]
+
+dependencies = ["boto3", "psycopg2", "python-dotenv"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["polygon_etl*"]
+exclude = ["etl*", "data*"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0.0",
+    "pytest-cov>=2.10.0",
+    "black>=21.5b2",
+    "isort>=5.0.0",
+    "mypy>=0.800",
+    "flake8>=3.8.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/small-caps-ai/polygon-etl"
+"Bug Tracker" = "https://github.com/small-caps-ai/polygon-etl/issues"
+
+[project.scripts]
+polygon-etl = "polygon_etl.cli:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py37", "py38", "py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true

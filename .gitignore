@@ -1,0 +1,9 @@
+.env
+data/raw
+venv
+*.pyc
+__pycache__
+*.pyo
+*.pyd
+
+polygon_etl.egg-info
