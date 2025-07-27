@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -57,3 +59,11 @@ jobs:
           path: |
             reports/junit/report.html
             reports/coverage/html/
+
+      - name: Commit updated badges
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add badges/tests-badge.svg badges/coverage-badge.svg
+          gid diff --quiet && echo "No changes to badges" || git commit -m "ci: update badges"
+          git push

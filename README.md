@@ -1,12 +1,7 @@
 # Polygon ETL
 
-<!-- Test Status Badge -->
-
-[![Tests Status](badges/tests-badge.svg)](https://github.com/smallcaps-quant/polygon-etl/actions/workflows/test.yml)
-
-<!-- Coverage Badge -->
-
-[![Coverage Status](badges/coverage-badge.svg)](https://github.com/smallcaps-quant/polygon-etl/blob/main/reports/coverage/html/index.html)
+[![Tests Status](./badges/tests-badge.svg)](https://github.com/smallcaps-quant/polygon-etl/actions/workflows/test.yml)
+[![Coverage Status](./badges/coverage-badge.svg)](https://github.com/smallcaps-quant/polygon-etl/blob/main/reports/coverage/html/index.html)
 
 ## Description
 
