@@ -19,29 +19,35 @@ classifiers = [
     "Programming Language :: Python :: 3.9",
 ]
 
-dependencies = ["boto3", "psycopg2", "python-dotenv"]
-
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["polygon_etl*"]
-exclude = ["etl*", "data*"]
-
+dependencies = ["boto3", "psycopg2", "python-dotenv", "structlog"]
 [project.optional-dependencies]
 dev = [
-    "pytest>=6.0.0",
-    "pytest-cov>=2.10.0",
+    "pytest",
+    "pytest-cov",
+    "pytest-watch",
+    "pytest-html",
+    "moto",
     "black>=21.5b2",
     "isort>=5.0.0",
     "mypy>=0.800",
     "flake8>=3.8.0",
 ]
 
+
+[project.scripts]
+etl = "polygon_etl.cli:main"
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["etl*"]
+exclude = ["data*"]
+
+
 [project.urls]
 "Homepage" = "https://github.com/small-caps-ai/polygon-etl"
 "Bug Tracker" = "https://github.com/small-caps-ai/polygon-etl/issues"
 
-[project.scripts]
-polygon-etl = "polygon_etl.cli:main"
 
 [tool.black]
 line-length = 100
