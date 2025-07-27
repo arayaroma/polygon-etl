@@ -1,0 +1,9 @@
+[run]
+branch = True
+source = polygon_etl
+disable_warnings = no-data-collected
+
+[report]
+omit =
+    */tests/*
+    */__init__.py

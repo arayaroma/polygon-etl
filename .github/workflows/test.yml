@@ -1,0 +1,59 @@
+name: Test Workflow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-coverage:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.13.5"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[dev]
+
+      - name: Prepare directories
+        run: |
+          mkdir -p reports/coverage reports/junit badges
+
+      - name: Run tests & coverage
+        run: |
+          pytest \
+            --junitxml=reports/junit/junit.xml \
+            --cov=polygon_etl \
+            --cov-report=xml:reports/coverage/coverage.xml \
+            --cov-report=html:reports/coverage/html \
+            --cov-report=term-missing
+
+      - name: Generate tests badge
+        run: |
+          genbadge tests \
+            -i reports/junit/junit.xml \
+            -o badges/tests-badge.svg
+
+      - name: Generate coverage badge
+        run: |
+          genbadge coverage \
+            -i reports/coverage/coverage.xml \
+            -o badges/coverage-badge.svg
+
+      - name: Upload artifacts
+        if: ${{ github.action != 'act' }}
+        uses: actions/upload-artifact@v3
+        with:
+          name: report-html
+          path: |
+            reports/junit/report.html
+            reports/coverage/html/
