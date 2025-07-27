@@ -10,7 +10,6 @@ __pycache__/
 .coverage
 .coverage.*
 *.egg-info/
-reports/
 coverage.xml
 lcov.info
 dist/
