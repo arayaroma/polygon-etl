@@ -1,0 +1,72 @@
+name: Build & Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Tag name for the release"
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag_name:
+        required: true
+        type: string
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install build tools
+        run: |
+          pip install build wheel
+
+      - name: Build distributions
+        run: python -m build
+
+      - name: Create Git tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Check if tag already exists
+          if git tag -l | grep -q "^${{ inputs.tag_name }}$"; then
+            echo "Tag ${{ inputs.tag_name }} already exists"
+          else
+            git tag ${{ inputs.tag_name }}
+            echo "Created tag ${{ inputs.tag_name }}"
+          fi
+          # Check if we can access the remote repository
+          if git ls-remote --exit-code origin >/dev/null 2>&1; then
+            echo "Pushing tag to remote repository..."
+            git push origin ${{ inputs.tag_name }}
+          else
+            echo "Cannot access remote repository - skipping git push (likely running in local environment)"
+          fi
+
+      - name: Show built artifacts (local testing)
+        run: |
+          echo "Built artifacts:"
+          ls -la dist/
+          echo "Git tags:"
+          git tag -l
+
+      - name: Publish to GitHub Release
+        if: github.actor != 'nektos/act'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag_name }}
+          name: Release ${{ inputs.tag_name }}
+          files: |
+            dist/*.tar.gz
+            dist/*.whl
