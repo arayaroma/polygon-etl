@@ -49,7 +49,7 @@ jobs:
           # Check if we can access the remote repository
           if git ls-remote --exit-code origin >/dev/null 2>&1; then
             echo "Pushing tag to remote repository..."
-            git push origin ${{ inputs.tag_name }}
+            git push origin refs/tags/${{ inputs.tag_name }}:refs/tags/${{ inputs.tag_name }}
           else
             echo "Cannot access remote repository - skipping git push (likely running in local environment)"
           fi
