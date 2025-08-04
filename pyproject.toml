@@ -1,22 +1,25 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 
 [project]
 name = "polygon-etl"
 version = "0.1.0"
-description = "ETL (Extract, Transform, Load) utility for Polygon api"
+description = "ETL utility for Polygon.io API"
 readme = "README.md"
-requires-python = ">=3.7"
-license = "MIT"
-authors = [{ name = "Daniel Araya" }]
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Daniel Araya", email = "darayaroma@gmail.com" }]
 classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
 ]
 
 dependencies = ["boto3", "psycopg2", "python-dotenv", "structlog"]
@@ -35,14 +38,17 @@ dev = [
 ]
 
 
+[tool.setuptools]
+package-dir = { "" = "src" }
+
 [project.scripts]
 etl = "polygon_etl.cli:main"
 
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["etl*"]
-exclude = ["data*"]
+where = ["src"]
+include = ["polygon_etl*"]
+exclude = ["tests*", "data*"]
 
 
 [project.urls]
